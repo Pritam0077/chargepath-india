@@ -1,5 +1,7 @@
 # ChargePath India
 
+**[Open ChargePath India](https://chargepathindia.vercel.app/)** · Try the Mumbai to Pune trip in your browser.
+
 Plan a road trip in India by electric car or scooter. Find chargers along the road, filter by connector and power, and check the driving distance through suggested stops. The planner uses your starting charge and full-charge range to estimate a 15% reserve.
 
 ## See ChargePath in action
@@ -56,12 +58,17 @@ The optional browser tests require Chrome, a working network and the operator fe
 | Directory | Contents |
 | --- | --- |
 | [public/](public/) | HTML, browser scripts, styles, processed data, fonts and Leaflet |
+| [api/](api/) | Vercel Function for live charger availability |
 | [worker/](worker/) | Worker request handler and VDYUT feed adapter |
 | [scripts/](scripts/) | Local server, production build and data preparation |
 | [tests/](tests/) | Offline tests and browser checks |
 | [docs/](docs/) | Data sources, credits, coverage and [walkthrough media](docs/media/) |
 
 ## Automatic deployment
+
+The [public app on Vercel](https://chargepathindia.vercel.app/) serves the frontend from `public/`. The `/api/live` function uses the same operator feed and freshness checks as the local server and private Site. Deploy from the repository root so Vercel can discover `api/live.mjs`.
+
+### Private Site
 
 Every push to `main` starts [ChargePath production](https://github.com/Pritam0077/chargepath-india/actions/workflows/production.yml). GitHub Actions builds and tests the app on Node 22. A passing build produces a single Worker containing the app, directory and live endpoint. Failed builds leave the live app unchanged.
 

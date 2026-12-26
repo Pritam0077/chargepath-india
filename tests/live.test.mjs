@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fetchLive, normalize } from '../worker/feed.mjs';
+import { GET as vercelLive } from '../api/live.mjs';
 import live from '../public/js/live.js';
 import p from '../public/js/planner.js';
 
@@ -28,6 +29,19 @@ const station = {
 };
 const fake = (opts) => async () =>
   Response.json({ data: [station], status_code: 1000, timestamp: new Date().toISOString(), ...opts });
+test('Vercel live status rejects stale reports and returns current connector states', async (t) => {
+  const upstream = t.mock.method(globalThis, 'fetch', fake({ timestamp: '2000-01-01T00:00:00Z' }));
+  const stale = await vercelLive();
+  assert.equal(stale.status, 503);
+  assert.equal((await stale.json()).stations, undefined);
+  upstream.mock.mockImplementation(fake());
+  const response = await vercelLive();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('cache-control'), /no-store/);
+  const result = await response.json();
+  assert.equal(result.provider, 'VDYUT');
+  assert.deepEqual(result.stations[0].guns.map((g) => g.state), ['AVAILABLE', 'CHARGING', 'OUTOFORDER']);
+});
 test('Only public operator locations and matching CCS2 guns are displayed', () => {
   assert.equal(
     normalize([
