@@ -1,0 +1,24 @@
+# Build products and development dependencies
+/dist/
+/node_modules/
+/coverage/
+/test-results/
+/playwright-report/
+
+# Local inputs, hosting identity and credentials
+/raw-data/
+/.openai/
+/.wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.log
+
+# Machine-local files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

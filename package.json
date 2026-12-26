@@ -1,0 +1,19 @@
+{
+  "name": "chargepath-india",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EV trip planner for cars and scooters in India",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/planner.test.cjs tests/live.test.mjs",
+    "test:browser": "node tests/browser/trip.cjs && node tests/browser/live.cjs",
+    "data:prepare": "node scripts/prepare-data.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

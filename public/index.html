@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>ChargePath · EV trip planner for India</title>
+    <meta
+      name="description"
+      content="Find charging stations on a road trip in India. Plan charging stops for your electric car or scooter based on range, plug and starting battery."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/live.css" />
+    <script defer src="vendor/leaflet.js"></script>
+    <script defer src="js/planner.js"></script>
+    <script defer src="data/places.js"></script>
+    <script defer src="data/samples.js"></script>
+    <script defer src="data/stations.js"></script>
+    <script defer src="js/live.js"></script>
+    <script defer src="js/status-ui.js"></script>
+    <script defer src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" width="39" height="43" />Charge<span>Path</span></div>
+      <nav aria-label="Trips">
+        <button class="active" id="home"><i data-i="route"></i><span>Trip planner</span></button>
+        <button id="liveButton" aria-label="Live charger status">
+          <i data-i="signal"></i><span>Live status</span><b></b>
+        </button>
+        <button id="saved" aria-label="Saved trips"><i data-i="bookmark"></i><span>Saved trips</span></button>
+      </nav>
+      <div class="headerRight">
+        <button id="help" aria-label="How it works"><i data-i="help"></i><span>How it works</span></button>
+        <div class="region"><span class="flag"></span>India</div>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <form id="trip">
+          <div class="row title">
+            <h1>Plan your trip</h1>
+            <button type="button" id="reset" class="muted" title="Reset trip" aria-label="Reset trip">
+              <i data-i="reset"></i><span>Reset</span>
+            </button>
+          </div>
+          <div class="modes" aria-label="Vehicle type">
+            <button id="car" type="button" aria-pressed="true"><i data-i="car"></i>EV car</button>
+            <button id="scooter" type="button" aria-pressed="false"><i data-i="scooter"></i>Scooter</button>
+          </div>
+          <div class="locations">
+            <div class="place-field">
+              <span class="from-dot"></span>
+              <input
+                id="from"
+                aria-label="Starting point"
+                role="combobox"
+                aria-controls="from-options"
+                aria-expanded="false"
+                placeholder="Starting point"
+                value="Mumbai, Maharashtra"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <div class="options" role="listbox" id="from-options" hidden></div>
+            </div>
+            <div class="place-field">
+              <i data-i="pin"></i>
+              <input
+                id="to"
+                aria-label="Destination"
+                role="combobox"
+                aria-controls="to-options"
+                aria-expanded="false"
+                placeholder="Destination"
+                value="Pune, Maharashtra"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <div class="options" role="listbox" id="to-options" hidden></div>
+            </div>
+            <button type="button" id="swap" title="Swap locations" aria-label="Swap locations">
+              <i data-i="swap"></i>
+            </button>
+          </div>
+          <div class="specs">
+            <label
+              >Full range<span class="field"
+                ><i data-i="gauge"></i
+                ><input
+                  type="number"
+                  inputmode="numeric"
+                  id="range"
+                  min="10"
+                  max="1500"
+                  required
+                  value="180"
+                />km</span
+              ></label
+            >
+            <label
+              >Starting charge<span class="field"
+                ><i data-i="battery"></i
+                ><input
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="100"
+                  required
+                  id="battery"
+                  value="70"
+                />%</span
+              ></label
+            >
+          </div>
+          <button class="primary" id="plan">
+            <i data-i="search"></i><span>Find charging stations</span>
+          </button>
+          <div id="error" role="alert" hidden></div>
+        </form>
+        <section class="results" aria-label="Charging stations on the planned route">
+          <div class="resultsTop">
+            <div class="row">
+              <h2>Stations on route <span class="count" id="count"></span></h2>
+              <button id="filters"><i data-i="filter"></i>Filters</button>
+            </div>
+            <button id="filtersText" class="muted"></button>
+          </div>
+          <div id="list" aria-live="polite"></div>
+        </section>
+      </aside>
+      <section class="canvas" aria-label="Route and charging map">
+        <div id="map"></div>
+        <div id="summary" class="float" aria-live="polite"></div>
+        <div class="mapActions">
+          <button id="save" class="float" title="Save trip" aria-label="Save trip">
+            <i data-i="bookmark"></i><span>Save trip</span>
+          </button>
+        </div>
+        <div id="notice" hidden></div>
+        <div class="mapTools">
+          <button class="float" id="fit" aria-label="Fit route" title="Fit route">
+            <i data-i="fit"></i>
+          </button>
+          <div class="float zoom">
+            <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button>
+            <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button>
+          </div>
+        </div>
+        <div class="legend float">
+          <span><b class="blueLine"></b>Route</span>
+          <span
+            ><b class="tiny"><i data-i="bolt"></i></b>Station</span
+          >
+          <span
+            ><b class="tiny pick"><i data-i="star"></i></b>Suggested stop</span
+          >
+        </div>
+        <span id="loading">Loading your trip…</span>
+      </section>
+    </main>
+    <div class="mobileTabs">
+      <button id="editTab" class="selected"><i data-i="route"></i>Plan</button>
+      <button id="mapTab"><i data-i="map"></i>Map</button>
+      <button id="listTab"><i data-i="bolt"></i>Stations</button>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialogTitle">
+      <div class="dialogHead row">
+        <h2 id="dialogTitle"></h2>
+        <button aria-label="Close" id="close"><i data-i="x"></i></button>
+      </div>
+      <div id="dialogBody"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to plan a trip.</noscript>
+  </body>
+</html>

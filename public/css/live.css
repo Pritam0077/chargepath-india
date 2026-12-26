@@ -1,0 +1,288 @@
+#liveButton {
+  color: #17684e;
+  gap: 7px;
+}
+#liveButton svg {
+  width: 20px;
+}
+#liveButton b {
+  background: #e0f7ea;
+  border-radius: 14px;
+  padding: 1px 7px;
+  font-size: 0.81rem;
+}
+#liveButton b:empty {
+  display: none;
+}
+.liveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  font-weight: 650;
+  border-radius: 8px;
+  background: #eef2f3;
+  padding: 3px 8px;
+  color: #516267;
+  flex-wrap: wrap;
+}
+.liveTag.free,
+.gunRow .free {
+  color: #00643e;
+  background: #def6e8;
+}
+.liveTag.busy,
+.gunRow .busy {
+  color: #884800;
+  background: #fff0d2;
+}
+.liveTag.down,
+.gunRow .down {
+  background: #fce3e2;
+  color: #982d2a;
+}
+.liveTag.directory {
+  background: transparent;
+  padding: 0;
+  color: #61716f;
+  font-weight: 500;
+}
+.liveTag svg {
+  width: 15px;
+  height: 15px;
+}
+.statusDetail .liveTag {
+  flex-wrap: nowrap;
+}
+.station .liveTag,
+.entry .liveTag {
+  margin-top: 9px;
+}
+.statusDetail {
+  margin: 12px 0 6px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #f4f7f6;
+}
+.statusDetail span,
+.statusDetail a {
+  font-size: 0.83rem;
+}
+.statusDetail a {
+  font-weight: 650;
+  display: inline-flex;
+  margin-top: 6px;
+}
+#map .statusDetail small {
+  font-size: 0.81rem;
+  margin-top: 5px;
+  color: #465d55;
+}
+.statusDetail summary {
+  user-select: none;
+  cursor: pointer;
+  color: var(--deep);
+  font-weight: 650;
+  margin-top: 6px;
+  font-size: 0.84rem;
+}
+.gunRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gunRow:last-child {
+  border-bottom: none;
+}
+.gunRow span {
+  font-weight: 650;
+  border-radius: 7px;
+  background: #e7ebeb;
+  color: #516267;
+  padding: 3px 8px;
+}
+#dialogBody .livePanel small {
+  display: block;
+  color: var(--muted);
+  margin: 5px 0 9px;
+  font-size: 0.84rem;
+}
+.livePanel h3 {
+  overflow-wrap: anywhere;
+}
+.livePanel .panelCard {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  margin: 13px 0;
+}
+.livePanel .panelCard .textButton {
+  padding: 2px 0;
+  font-size: 0.875rem;
+}
+.livePanel .panelCard .row {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.livePanel .panelCard a {
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+.livePanel .primary {
+  margin: 3px 0 10px;
+}
+#dialogBody .livePanel p {
+  font-size: 0.91rem;
+}
+#liveRefresh {
+  font-size: 0.89rem;
+  color: var(--green);
+  gap: 5px;
+}
+#liveRefresh svg {
+  width: 16px;
+}
+.liveMarker {
+  display: inline-block;
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  border: 2px solid white;
+  padding: 3px 8px;
+  background: #586b70;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #18333440;
+  color: white;
+  font:
+    700 0.79rem DM,
+    Arial,
+    sans-serif;
+  white-space: nowrap;
+}
+.liveMarker.free {
+  background: #006646;
+}
+.liveMarker.busy {
+  background: #9e5309;
+}
+.liveMarker.down {
+  background: #b02d30;
+}
+.pinStatus {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.pinStatus .liveMarker {
+  top: 50%;
+  transform: translateY(-50%);
+  left: auto;
+  right: calc(100% + 2px);
+}
+.pinStatus.right .liveMarker {
+  left: calc(100% + 2px);
+  right: auto;
+}
+.reporting {
+  background: #006646;
+  box-shadow:
+    0 0 0 4px #00895938,
+    0 2px 4px #11312750;
+}
+.reporting.busy {
+  background: #9e5309;
+}
+.reporting.down {
+  background: #b02d30;
+}
+.reporting.unknown {
+  background: #586b70;
+}
+.canvas:has(.leaflet-popup) #summary,
+.canvas:has(.leaflet-popup) .mapActions {
+  visibility: hidden;
+}
+#map .stationPopup .leaflet-popup-content {
+  max-height: calc(100dvh - 300px);
+  overflow: auto;
+}
+#map .stationPopup .leaflet-popup-content:has(.statusDetail) {
+  min-height: 170px;
+}
+.liveFilter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 15px;
+  font-weight: 650;
+}
+.liveFilter input {
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 980px) {
+  nav {
+    margin-left: 30px;
+    gap: 16px;
+  }
+  .headerRight {
+    gap: 10px;
+  }
+  .region {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .headerRight button span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    margin-left: auto;
+    gap: 12px;
+  }
+  #liveButton {
+    width: auto;
+    gap: 5px;
+  }
+  #liveButton span {
+    display: inline;
+    font-size: 0.86rem;
+  }
+  #liveButton b {
+    display: none;
+  }
+  #map .stationPopup .leaflet-popup-content {
+    max-height: calc(100dvh - 290px);
+  }
+}
+@media (max-width: 400px) {
+  #liveButton span {
+    font-size: 0;
+  }
+  #liveButton span:before {
+    content: 'Live';
+    font-size: 0.89rem;
+  }
+  .headerRight {
+    margin-left: 9px;
+  }
+  nav {
+    gap: 8px;
+  }
+}
+@media (max-width: 334px) {
+  #liveButton span {
+    display: none;
+  }
+}
