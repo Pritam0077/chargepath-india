@@ -2,6 +2,24 @@
 
 Plan a road trip in India by electric car or scooter. Find chargers along the road, filter by connector and power, and check the driving distance through suggested stops. The planner uses your starting charge and full-charge range to estimate a 15% reserve.
 
+## See ChargePath in action
+
+**[▶ Watch the 32-second walkthrough](docs/media/chargepath-tour.mp4?raw=true)** · [Video file](docs/media/chargepath-tour.mp4) · MP4, 2.7 MB, captioned
+
+For the Mumbai to Pune trip below, the car starts at 70% charge with a full range of 180 km. The planner suggests one stop, 65 km into the trip. Select **Charge stops** to see the estimated battery level on arrival.
+
+![Mumbai to Pune by car with a 141.2 km route, 101 matching stations and a star marking the suggested stop](docs/media/mumbai-pune.png)
+
+### On a phone
+
+| Plan a scooter trip | Compare charging stops | Check plug availability |
+| :---: | :---: | :---: |
+| ![Scooter trip from Mumbai to Pune with 110 km of range and 90% starting charge](docs/media/scooter-plan.png) | ![Two suggested 15A socket stops at 49 km and 127.3 km into the scooter trip](docs/media/charging-stops.png) | ![Hotel SiyaRam on the Nashik to Pune route with three free CCS2 plugs and one in use at capture](docs/media/live-status.png) |
+
+Switching to a scooter with 110 km of range changes the Mumbai to Pune route. The planner now suggests two stops with 15A sockets.
+
+The **Live status** screenshot shows a separate car trip from Nashik to Pune. When we captured it, only one of the 66 matching stations reported availability. Three of its four plugs were free. Refresh before you arrive.
+
 ## Run locally
 
 Use Node.js 22.13 or later with npm. The app needs an internet connection for map tiles, routing and operator status.
@@ -41,7 +59,7 @@ The optional browser tests require Chrome, a working network and the operator fe
 | [worker/](worker/) | Worker request handler and VDYUT feed adapter |
 | [scripts/](scripts/) | Local server, production build and data preparation |
 | [tests/](tests/) | Offline tests and browser checks |
-| [docs/](docs/) | Data sources, credits and coverage |
+| [docs/](docs/) | Data sources, credits, coverage and [walkthrough media](docs/media/) |
 
 ## Automatic deployment
 
