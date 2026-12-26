@@ -11,7 +11,6 @@ $dest = Join-Path $env:USERPROFILE 'ChargePathPublisher'
 $config = Join-Path $dest 'settings.json'
 $node = (Get-Command node.exe).Source
 $gitDir = Split-Path (Get-Command git.exe).Source
-$nodeDir = Split-Path $node
 $user = [System.Security.Principal.WindowsIdentity]::GetCurrent().Name
 if (-not (Test-Path -LiteralPath $config)) {
   if (!$ProjectId -or !$Origin) { throw 'Specify -ProjectId and -Origin for the owner-only Site.' }
@@ -29,13 +28,13 @@ $existing = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
 if ($existing -and ($existing.Actions.WorkingDirectory -ne $dest -or $existing.State -eq 'Running')) {
   throw 'Check the existing or running task before reinstalling.'
 }
-foreach ($file in 'publish.mjs','site-client.mjs') {
+foreach ($file in 'publish.mjs','site-client.mjs','launch.vbs') {
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $dest
 }
 # Keep the task under the signed-in user's identity. Never store a Windows password.
-$paths = ($nodeDir + ';' + $gitDir + ';').Replace("'", "''")
-$command = '$env:Path = ''' + $paths + ''' + $env:Path; & ''' + $node.Replace("'", "''") + ''' .\publish.mjs; exit $LASTEXITCODE'
-$action = New-ScheduledTaskAction -Execute (Get-Command powershell.exe).Source -WorkingDirectory $dest -Argument ('-NoProfile -NonInteractive -WindowStyle Hidden -Command "' + $command + '"')
+$launcher = Join-Path $env:SystemRoot 'System32\wscript.exe'
+$arguments = '//B //Nologo "' + (Join-Path $dest 'launch.vbs') + '" "' + $node + '" "' + $gitDir + '"'
+$action = New-ScheduledTaskAction -Execute $launcher -WorkingDirectory $dest -Argument $arguments
 $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5)
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 12)
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited

@@ -45,7 +45,7 @@ The optional browser tests require Chrome, a working network and the operator fe
 
 ## Automatic deployment
 
-Every push to `main` starts [ChargePath production](../../actions/workflows/production.yml). GitHub Actions builds and tests the app on Node 22. A passing build produces a single Worker containing the app, directory and live endpoint. Failed builds leave the live app unchanged.
+Every push to `main` starts [ChargePath production](https://github.com/Pritam0077/chargepath-india/actions/workflows/production.yml). GitHub Actions builds and tests the app on Node 22. A passing build produces a single Worker containing the app, directory and live endpoint. Failed builds leave the live app unchanged.
 
 The Windows task **ChargePath - Publish main** checks the latest commit every five minutes. It verifies the workflow, repository, commit and SHA-256 digest, then publishes the bundle to the existing owner-only ChatGPT Site. GitHub Actions success means the build passed. Check `/api/version` on the private Site for the commit actually serving traffic.
 
@@ -65,4 +65,4 @@ The last command requests an immediate check. To pause or resume publication use
 
 The trusted publisher lives outside the checkout and never runs downloaded Worker code on the PC. After reviewing changes to [ops/publisher](ops/publisher), run `.\ops\publisher\install.ps1` manually to update it. The first install needs `-ProjectId` and `-Origin` for an existing owner-only Site dedicated to this app. The publisher manages the hosting repository's root npm manifest and lockfile, release metadata and Worker entrypoint. Use one publisher per Site.
 
-Installation requires Windows Task Scheduler, Node 22, Git for Windows with Git Credential Manager signed into the repository owner account, and Codex desktop with the Sites plugin signed into the Site owner account. The local settings contain the destination identifiers. No GitHub or ChatGPT tokens belong in the settings, repository or workflow.
+Installation requires Windows Task Scheduler, Windows Script Host with VBScript, Node 22, Git for Windows with Git Credential Manager signed into the repository owner account, and Codex desktop with the Sites plugin signed into the Site owner account. The local settings contain the destination identifiers. No GitHub or ChatGPT tokens belong in the settings, repository or workflow.

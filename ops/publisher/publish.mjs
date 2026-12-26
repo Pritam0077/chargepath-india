@@ -224,6 +224,7 @@ async function publish(client, api, sha, artifact) {
 }
 
 async function main() {
+  save({ status: 'Checking GitHub' });
   const api = github();
   const sha = (await api('/git/ref/heads/main')).object.sha;
   if (!/^[0-9a-f]{40}$/.test(sha)) throw Error('Invalid commit');
@@ -238,6 +239,7 @@ async function main() {
     return;
   }
   console.log('Connecting to Sites');
+  save({ status: 'Connecting to Sites', target: sha });
   const client = await connect();
   try {
     await publish(client, api, sha, artifact);
