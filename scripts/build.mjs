@@ -35,7 +35,11 @@ const entry = read('worker/index.mjs');
 const marker = '/*STATIC_FILES*/{}';
 if (!files['/index.html'] || !entry.includes(marker)) throw Error('Incomplete Worker template');
 const feed = read('worker/feed.mjs').replace(/^export /gm, '');
-const handler = entry.replace(/^import .*$/m, '').replace(marker, () => JSON.stringify(files));
+const revision = /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA) ? process.env.GITHUB_SHA : null;
+const handler = entry
+  .replace(/^import .*$/m, '')
+  .replace('/*RELEASE_SHA*/null', JSON.stringify(revision))
+  .replace(marker, () => JSON.stringify(files));
 mkdirSync('dist/server', { recursive: true });
 writeFileSync('dist/server/package.json', '{"type":"module"}\n');
 writeFileSync('dist/server/index.js', feed + '\n' + handler);

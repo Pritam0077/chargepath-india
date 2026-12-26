@@ -4,6 +4,14 @@ import { fetchLive, normalize } from '../worker/feed.mjs';
 import live from '../public/js/live.js';
 import p from '../public/js/planner.js';
 
+test('The built Worker identifies the deployed GitHub commit without caching', async () => {
+  const { default: worker } = await import('../dist/server/index.js');
+  const response = await worker.fetch(new Request('https://example.org/api/version'));
+  const expected = /^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA) ? process.env.GITHUB_SHA : null;
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(await response.json(), { commit: expected });
+});
+
 const gun = (uid, status = 'AVAILABLE', kw = 160) => ({
   uid,
   status,
